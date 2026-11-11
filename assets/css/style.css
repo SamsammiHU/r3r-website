@@ -795,6 +795,57 @@ textarea {
   }
 }
 
+/* ---------- Market labels (energy map) ----------
+   Placed as an HTML layer instead of SVG <text> so the type stays at a
+   readable pixel size no matter how far the bitmap is scaled down. */
+.map-plate {
+  position: relative;
+}
+
+.map-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.map-label {
+  position: absolute;
+  transform: translateY(-50%);
+  padding: 3px 7px;
+  border-radius: 2px;
+  /* the plate is light cyan on navy: white type alone would vanish over land,
+     so every label carries its own dark backing and reads on either field */
+  background: rgba(2, 14, 24, 0.74);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  color: #e2f2fd;
+  white-space: nowrap;
+}
+
+.map-label--end {
+  transform: translate(-100%, -50%);
+}
+
+.map-leader {
+  stroke: rgba(126, 216, 255, 0.38);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-legend {
+  display: none;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px 16px;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: #9db4ca;
+}
+
 .map-caption {
   position: relative;
   display: flex;
@@ -852,13 +903,28 @@ body.lb-open .site-header {
   visibility: hidden;
 }
 
+/* the stage wraps the bitmap so an annotation layer can sit on top of it
+   at exactly the same size */
+.lb-stage {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+  border-radius: 4px;
+  box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.9);
+}
+
 .lightbox img {
+  display: block;
   width: auto;
   height: auto;
   max-width: 100%;
   max-height: 86vh;
   border-radius: 4px;
-  box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.9);
+}
+
+.lb-stage .map-label {
+  font-size: 12px;
 }
 
 .lightbox-close {
@@ -1327,6 +1393,14 @@ body.lb-open .site-header {
   .map-node__ring {
     animation-duration: 3.6s;
   }
+  /* at phone width the leader lines turn into spaghetti — the list carries
+     the same information at a size that can actually be read */
+  .map-labels {
+    display: none;
+  }
+  .map-legend {
+    display: grid;
+  }
 }
 
 @media (max-width: 720px) {
@@ -1403,11 +1477,18 @@ body.lb-open .site-header {
     background: #040c16;
   }
   .lightbox img {
-    width: 165vw;
+    width: 100%;
     max-width: none;
     max-height: none;
+    margin: 0;
+    border-radius: 0;
+  }
+  .lb-stage {
+    width: 165vw;
+    max-width: none;
     margin: 76px 0 32px;
     border-radius: 0;
+    box-shadow: none;
   }
   .lightbox-close {
     position: fixed;

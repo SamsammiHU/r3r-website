@@ -180,6 +180,169 @@
         }
       ],
       "note": "Delivered in partnership with our authorized strategic suppliers."
+    },
+    "network": {
+      "eyebrow": "Coverage",
+      "title": "Energy markets we operate in.",
+      "desc": "Fifteen markets across the Americas, Europe, the Middle East and Asia, supported by local partners and our own engineering team.",
+      "image": "/assets/img/energy_global_map.jpg",
+      "alt": "World map marking the fifteen energy markets R3R operates in",
+      "caption": "Energy project coverage across fifteen markets.",
+      "hint": "Tap the map to enlarge",
+      "width": 1124,
+      "height": 650,
+      "nodes": [
+        {
+          "name": "United States",
+          "lat": 39.8,
+          "lng": -98.6,
+          "dx": 0,
+          "dy": -5.0,
+          "anchor": "middle",
+          "x": 22.05,
+          "y": 46.46
+        },
+        {
+          "name": "Brazil",
+          "lat": -15.8,
+          "lng": -47.9,
+          "dx": -2.0,
+          "dy": -3.0,
+          "anchor": "end",
+          "x": 34.99,
+          "y": 72.65
+        },
+        {
+          "name": "Paraguay",
+          "lat": -23.4,
+          "lng": -58.4,
+          "dx": 2.0,
+          "dy": -1.0,
+          "anchor": "start",
+          "x": 32.51,
+          "y": 77.11
+        },
+        {
+          "name": "Argentina",
+          "lat": -34.6,
+          "lng": -58.4,
+          "dx": 2.0,
+          "dy": 1.5,
+          "anchor": "start",
+          "x": 32.31,
+          "y": 81.49
+        },
+        {
+          "name": "Germany",
+          "lat": 51.2,
+          "lng": 10.4,
+          "dx": 1.5,
+          "dy": -4.9,
+          "anchor": "start",
+          "x": 49.44,
+          "y": 41.6
+        },
+        {
+          "name": "Hungary",
+          "lat": 47.2,
+          "lng": 19.5,
+          "dx": 2.0,
+          "dy": -0.6,
+          "anchor": "start",
+          "x": 52.06,
+          "y": 42.83
+        },
+        {
+          "name": "Portugal",
+          "lat": 39.5,
+          "lng": -8,
+          "dx": -2.0,
+          "dy": 2.5,
+          "anchor": "end",
+          "x": 44.89,
+          "y": 46.97
+        },
+        {
+          "name": "Lebanon",
+          "lat": 33.9,
+          "lng": 35.9,
+          "dx": -1.5,
+          "dy": -2.8,
+          "anchor": "end",
+          "x": 56.27,
+          "y": 49.23
+        },
+        {
+          "name": "UAE",
+          "lat": 24,
+          "lng": 54,
+          "dx": 2.0,
+          "dy": 2.0,
+          "anchor": "start",
+          "x": 61.1,
+          "y": 53.66
+        },
+        {
+          "name": "Pakistan",
+          "lat": 30.4,
+          "lng": 69.3,
+          "dx": -2.0,
+          "dy": -3.0,
+          "anchor": "end",
+          "x": 65.87,
+          "y": 49.32
+        },
+        {
+          "name": "Bangladesh",
+          "lat": 23.7,
+          "lng": 90.4,
+          "dx": 2.0,
+          "dy": 2.5,
+          "anchor": "start",
+          "x": 70.29,
+          "y": 53.98
+        },
+        {
+          "name": "Vietnam",
+          "lat": 16,
+          "lng": 107.8,
+          "dx": -2.5,
+          "dy": 3.0,
+          "anchor": "end",
+          "x": 74.73,
+          "y": 57.66
+        },
+        {
+          "name": "Philippines",
+          "lat": 12.9,
+          "lng": 121.8,
+          "dx": 2.5,
+          "dy": 3.0,
+          "anchor": "start",
+          "x": 78.1,
+          "y": 58.32
+        },
+        {
+          "name": "Japan",
+          "lat": 36.2,
+          "lng": 138.2,
+          "dx": 1.5,
+          "dy": -4.0,
+          "anchor": "start",
+          "x": 82.87,
+          "y": 48.38
+        },
+        {
+          "name": "Hong Kong",
+          "lat": 22.3,
+          "lng": 114.2,
+          "dx": 2.5,
+          "dy": -1.5,
+          "anchor": "start",
+          "x": 76.36,
+          "y": 54.69
+        }
+      ]
     }
   },
   "supply": {

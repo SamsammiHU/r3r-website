@@ -69,6 +69,103 @@
     });
   }
 
+  function initMaps(data) {
+    document.querySelectorAll("[data-map]").forEach(function (fig) {
+      var cfg = get(data, fig.getAttribute("data-map"));
+      if (!cfg || !cfg.nodes || !cfg.nodes.length) return;
+
+      var svg = fig.querySelector(".map-nodes");
+      var layer = fig.querySelector(".map-labels");
+      var legend = fig.querySelector(".map-legend");
+      if (!svg || !layer) return;
+
+      var W = cfg.width || 1969;
+      var H = cfg.height || 1126;
+      var p = cfg.projection || {};
+      var lonMin = p.lonMin != null ? p.lonMin : -180;
+      var lonMax = p.lonMax != null ? p.lonMax : 180;
+      var latTop = p.latTop != null ? p.latTop : 90;
+      var latBottom = p.latBottom != null ? p.latBottom : -90;
+
+      /* keep the marker weight identical to the supply-chain map whatever the
+         source bitmap resolution happens to be */
+      var k = W / 1969;
+      var NS = "http://www.w3.org/2000/svg";
+
+      function shape(name, attrs) {
+        var n = document.createElementNS(NS, name);
+        Object.keys(attrs).forEach(function (a) {
+          n.setAttribute(a, attrs[a]);
+        });
+        return n;
+      }
+
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+
+      cfg.nodes.forEach(function (node, i) {
+        /* two ways in: hand-measured percentages (exact on any projection),
+           or lat/lng plus a declared projection. Measured values win. */
+        var xp, yp;
+        if (node.x != null && node.y != null) {
+          xp = node.x;
+          yp = node.y;
+        } else {
+          xp = ((node.lng - lonMin) / (lonMax - lonMin)) * 100;
+          yp = ((latTop - node.lat) / (latTop - latBottom)) * 100;
+        }
+        var x = (xp / 100) * W;
+        var y = (yp / 100) * H;
+        var lx = ((xp + (node.dx || 0)) / 100) * W;
+        var ly = ((yp + (node.dy || 0)) / 100) * H;
+
+        /* leader line starts outside the marker so the dot keeps a clean edge */
+        var vx = lx - x;
+        var vy = ly - y;
+        var len = Math.sqrt(vx * vx + vy * vy);
+        var r0 = 11 * k;
+        var sx = x;
+        var sy = y;
+        if (len > r0) {
+          sx = x + (vx / len) * r0;
+          sy = y + (vy / len) * r0;
+        }
+
+        svg.appendChild(
+          shape("line", {
+            class: "map-leader",
+            x1: sx.toFixed(1),
+            y1: sy.toFixed(1),
+            x2: lx.toFixed(1),
+            y2: ly.toFixed(1),
+          })
+        );
+
+        var g = shape("g", {
+          class: "map-node",
+          transform: "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")",
+        });
+        g.style.setProperty("--d", (i * 0.32).toFixed(2) + "s");
+        g.appendChild(shape("circle", { class: "map-node__halo", r: (15 * k).toFixed(2) }));
+        g.appendChild(shape("circle", { class: "map-node__ring", r: (10 * k).toFixed(2) }));
+        g.appendChild(shape("circle", { class: "map-node__core", r: (5 * k).toFixed(2) }));
+        svg.appendChild(g);
+
+        var label = document.createElement("span");
+        label.className = "map-label" + (node.anchor === "end" ? " map-label--end" : "");
+        label.textContent = node.name;
+        label.style.left = (xp + (node.dx || 0)).toFixed(2) + "%";
+        label.style.top = (yp + (node.dy || 0)).toFixed(2) + "%";
+        layer.appendChild(label);
+
+        if (legend) {
+          var li = document.createElement("li");
+          li.textContent = node.name;
+          legend.appendChild(li);
+        }
+      });
+    });
+  }
+
   function initNav() {
     var btn = document.getElementById("navToggle");
     var links = document.getElementById("navLinks");
@@ -112,17 +209,32 @@
       '<path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" ' +
       'stroke-width="1.8" stroke-linecap="round" />' +
       "</svg></button>" +
-      '<img alt="" />';
+      '<div class="lb-stage"><img alt="" /></div>';
     document.body.appendChild(box);
 
+    var stage = box.querySelector(".lb-stage");
     var img = box.querySelector("img");
     var closeBtn = box.querySelector(".lightbox-close");
     var lastFocus = null;
 
-    function open(src, alt) {
+    function open(src, alt, source) {
       lastFocus = document.activeElement;
       img.setAttribute("src", src);
       img.setAttribute("alt", alt || "");
+
+      /* the market map earns its meaning from the pins, so the annotation
+         layer travels into the enlarged view instead of being left behind */
+      stage.querySelectorAll(".map-nodes, .map-labels").forEach(function (n) {
+        n.remove();
+      });
+      var plate = source && source.closest ? source.closest(".map-plate") : null;
+      if (plate) {
+        var nodesSvg = plate.querySelector(".map-nodes");
+        var labels = plate.querySelector(".map-labels");
+        if (labels) stage.appendChild(labels.cloneNode(true));
+        if (nodesSvg) stage.appendChild(nodesSvg.cloneNode(true));
+      }
+
       box.classList.add("open");
       document.body.classList.add("lb-open");
       document.body.style.overflow = "hidden";
@@ -133,6 +245,9 @@
       box.classList.remove("open");
       document.body.classList.remove("lb-open");
       img.setAttribute("src", "");
+      stage.querySelectorAll(".map-nodes, .map-labels").forEach(function (n) {
+        n.remove();
+      });
       document.body.style.overflow = "";
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
@@ -142,7 +257,8 @@
         var thumb = el.querySelector("img");
         open(
           el.getAttribute("data-lightbox-src"),
-          thumb ? thumb.getAttribute("alt") : ""
+          thumb ? thumb.getAttribute("alt") : "",
+          el
         );
       });
     });
@@ -256,6 +372,7 @@
   function init(data) {
     expandCollections(document, data);
     bind(document, data);
+    initMaps(data);
     initNav();
     markActive();
     initForm(data);

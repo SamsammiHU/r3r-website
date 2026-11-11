@@ -166,6 +166,52 @@
         </div>
       </section>
 
+      <section class="network" aria-labelledby="energyNetworkTitle">
+        <div class="container">
+          <div class="network-head">
+            <div>
+              <p class="eyebrow" data-bind="energy.network.eyebrow"></p>
+              <h2 id="energyNetworkTitle" data-bind="energy.network.title"></h2>
+            </div>
+            <p class="network-desc" data-bind="energy.network.desc"></p>
+          </div>
+          <figure class="map-figure" data-map="energy.network">
+            <div class="map-plate">
+              <button
+                class="map-zoom"
+                type="button"
+                data-lightbox-src="/assets/img/energy_global_map.jpg"
+                aria-label="Enlarge the energy market map"
+              >
+                <img
+                  data-img="energy.network.image"
+                  data-alt="energy.network.alt"
+                  alt=""
+                  width="1124"
+                  height="650"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="map-scan" aria-hidden="true"></span>
+                <svg
+                  class="map-nodes"
+                  viewBox="0 0 1124 650"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  focusable="false"
+                ></svg>
+              </button>
+              <div class="map-labels" aria-hidden="true"></div>
+            </div>
+            <figcaption class="map-caption">
+              <span data-bind="energy.network.caption"></span>
+              <span class="map-hint" data-bind="energy.network.hint"></span>
+            </figcaption>
+            <ul class="map-legend"></ul>
+          </figure>
+        </div>
+      </section>
+
       <section class="cta-band">
         <div class="container">
           <h2 data-bind="cta.title"></h2>
