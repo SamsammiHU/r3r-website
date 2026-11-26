@@ -79,6 +79,11 @@
       var legend = fig.querySelector(".map-legend");
       if (!svg || !layer) return;
 
+      /* dense maps carry the type on a halo instead of a chip: 47 solid tags
+         would tile the landmass and hide the very thing the map is for */
+      var textStyle = cfg.labelStyle === "text";
+      if (cfg.dense) fig.classList.add("map-figure--dense");
+
       var W = cfg.width || 1969;
       var H = cfg.height || 1126;
       var p = cfg.projection || {};
@@ -151,7 +156,10 @@
         svg.appendChild(g);
 
         var label = document.createElement("span");
-        label.className = "map-label" + (node.anchor === "end" ? " map-label--end" : "");
+        label.className =
+          "map-label" +
+          (textStyle ? " map-label--t" : "") +
+          (node.anchor === "end" ? " map-label--end" : "");
         label.textContent = node.name;
         label.style.left = (xp + (node.dx || 0)).toFixed(2) + "%";
         label.style.top = (yp + (node.dy || 0)).toFixed(2) + "%";

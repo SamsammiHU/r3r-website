@@ -828,6 +828,22 @@ textarea {
   transform: translate(-100%, -50%);
 }
 
+/* Dense coverage maps swap the chip for a haloed label. A solid tag per pin
+   would tile the continents; type on a dark halo reads on cyan land and navy
+   ocean alike while leaving the geography visible underneath. */
+.map-label--t {
+  padding: 1px 3px;
+  background: none;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #f4fbff;
+  /* 1px outline first (holds the letterform against pale land), then a soft
+     glow so the label also sits calmly on the navy ocean */
+  text-shadow: 0 1px 0 #02121c, 0 -1px 0 #02121c, 1px 0 0 #02121c, -1px 0 0 #02121c,
+    0 0 4px #02121c, 0 0 9px rgba(2, 18, 28, 0.85);
+}
+
 .map-leader {
   stroke: rgba(126, 216, 255, 0.38);
   stroke-width: 1;
@@ -925,6 +941,12 @@ body.lb-open .site-header {
 
 .lb-stage .map-label {
   font-size: 12px;
+}
+
+/* the dense plate is laid out at 10px on 1124; the stage shows it at natural
+   size, so match that here and step down only when the stage has to shrink */
+.lb-stage .map-label--t {
+  font-size: 10px;
 }
 
 .lightbox-close {
@@ -1398,7 +1420,36 @@ body.lb-open .site-header {
   .map-labels {
     display: none;
   }
+  /* leaders live in the SVG layer, so hiding the labels is not enough —
+     without this they stay behind as lines pointing at nothing */
+  .map-leader {
+    display: none;
+  }
   .map-legend {
+    display: grid;
+  }
+}
+
+/* 47 labels are positioned to the pixel on a 1124px plate. Narrow the plate
+   and the type keeps its size while the gaps shrink, so step it down once,
+   then hand over to the list well before the phone breakpoint. */
+@media (max-width: 1120px) {
+  .map-label--t {
+    font-size: 9px;
+  }
+  .lb-stage .map-label--t {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .map-figure--dense .map-labels {
+    display: none;
+  }
+  .map-figure--dense .map-leader {
+    display: none;
+  }
+  .map-figure--dense .map-legend {
     display: grid;
   }
 }

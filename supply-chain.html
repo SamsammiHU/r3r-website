@@ -80,55 +80,39 @@
             </div>
             <p class="network-desc" data-bind="supply.network.desc"></p>
           </div>
-          <figure class="map-figure">
-            <button
-              class="map-zoom"
-              type="button"
-              data-lightbox-src="/assets/img/scm_network.jpg"
-            >
-              <img
-                data-img="supply.network.image"
-                data-alt="supply.network.alt"
-                alt=""
-                width="1969"
-                height="1126"
-                loading="lazy"
-                decoding="async"
-              />
-              <span class="map-scan" aria-hidden="true"></span>
-              <svg
-                class="map-nodes"
-                viewBox="0 0 1969 1126"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-                focusable="false"
+          <figure class="map-figure" data-map="supply.network">
+            <div class="map-plate">
+              <button
+                class="map-zoom"
+                type="button"
+                data-lightbox-src="/assets/img/energy_global_map.jpg"
+                aria-label="Enlarge the global logistics network map"
               >
-                <g class="map-node" transform="translate(862 548)" style="--d: 0s">
-                  <circle class="map-node__halo" r="15"></circle>
-                  <circle class="map-node__ring" r="10"></circle>
-                  <circle class="map-node__core" r="5"></circle>
-                </g>
-                <g class="map-node" transform="translate(1091 630)" style="--d: 0.55s">
-                  <circle class="map-node__halo" r="15"></circle>
-                  <circle class="map-node__ring" r="10"></circle>
-                  <circle class="map-node__core" r="5"></circle>
-                </g>
-                <g class="map-node" transform="translate(1417 637)" style="--d: 1.1s">
-                  <circle class="map-node__halo" r="15"></circle>
-                  <circle class="map-node__ring" r="10"></circle>
-                  <circle class="map-node__core" r="5"></circle>
-                </g>
-                <g class="map-node" transform="translate(1531 533)" style="--d: 1.65s">
-                  <circle class="map-node__halo" r="15"></circle>
-                  <circle class="map-node__ring" r="10"></circle>
-                  <circle class="map-node__core" r="5"></circle>
-                </g>
-              </svg>
-            </button>
+                <img
+                  data-img="supply.network.image"
+                  data-alt="supply.network.alt"
+                  alt=""
+                  width="1124"
+                  height="650"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="map-scan" aria-hidden="true"></span>
+                <svg
+                  class="map-nodes"
+                  viewBox="0 0 1124 650"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  focusable="false"
+                ></svg>
+              </button>
+              <div class="map-labels" aria-hidden="true"></div>
+            </div>
             <figcaption class="map-caption">
               <span data-bind="supply.network.caption"></span>
               <span class="map-hint" data-bind="supply.network.hint"></span>
             </figcaption>
+            <ul class="map-legend"></ul>
           </figure>
         </div>
       </section>
