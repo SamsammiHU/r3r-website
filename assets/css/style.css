@@ -438,6 +438,94 @@ textarea {
   transform: scale(1.025);
 }
 
+/* ---------- Case carousel ---------- */
+/* keeps 16:9 even though it carries .media--wide, so the photos are never
+   cropped a second time by an over-wide frame */
+.case-carousel {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+
+.case-carousel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.case-carousel img.is-active {
+  opacity: 1;
+}
+
+/* a scale on the carousel reads as breathing on every cross-fade */
+.card:hover .case-carousel img {
+  transform: none;
+}
+
+/* soft bottom scrim only, so the dots hold contrast on bright skies */
+.case-carousel::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 46%;
+  background: linear-gradient(to top, rgba(6, 22, 38, 0.5), rgba(6, 22, 38, 0));
+  pointer-events: none;
+  z-index: 2;
+}
+
+.case-carousel.is-single::after {
+  display: none;
+}
+
+.case-dots {
+  position: absolute;
+  right: 0;
+  bottom: 10px;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.case-dots button {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.case-dots button::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 0 1px rgba(6, 22, 38, 0.16);
+  transition: background var(--ease), transform var(--ease);
+}
+
+.case-dots button.is-active::before {
+  background: #fff;
+  transform: scale(1.25);
+}
+
+.case-dots button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+  border-radius: 50%;
+}
+
 .card-body {
   padding-top: 20px;
 }
@@ -536,25 +624,45 @@ textarea {
   color: var(--muted);
 }
 
+/* 17 marks of wildly different widths break 7/8/2 on natural sizing, which
+   leaves a lonely last row. A fixed six-up column keeps every row the same
+   length (6+6+5) at any container width; the cell shrinks, the mark inside
+   is letterboxed by object-fit: contain, so nothing is distorted. */
 .logo-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 10px 40px;
+  --logo-cols: 6;
+  --logo-gap: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  justify-items: center;
+  gap: 10px var(--logo-gap);
 }
 
 .logo-grid img {
-  width: 100%;
-  max-width: 148px;
-  height: auto;
-  filter: grayscale(1);
-  opacity: 0.55;
+  flex: 0 0 calc((100% - (var(--logo-cols) - 1) * var(--logo-gap)) / var(--logo-cols));
+  /* without this the intrinsic width of a 5.7:1 wordmark overrides the basis
+     and a single mark eats two cells */
+  min-width: 0;
+  max-width: 100%;
+  height: 56px;
+  object-fit: contain;
+  object-position: center;
+  filter: grayscale(1) brightness(0.95) contrast(1.05);
+  opacity: 0.65;
   transition: opacity var(--ease);
 }
 
 .logo-grid img:hover {
-  opacity: 0.85;
+  opacity: 0.9;
+}
+
+.logo-note {
+  max-width: 720px;
+  margin: 34px auto 0;
+  font-size: 0.72rem;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--muted);
 }
 
 /* ---------- Split (EMS) ---------- */
@@ -1428,6 +1536,13 @@ body.lb-open .site-header {
   .map-legend {
     display: grid;
   }
+  .case-dots {
+    bottom: 6px;
+  }
+  .case-dots button {
+    width: 26px;
+    height: 26px;
+  }
 }
 
 /* 47 labels are positioned to the pixel on a 1124px plate. Narrow the plate
@@ -1563,6 +1678,13 @@ body.lb-open .site-header {
   }
   .hero--home h1 {
     font-size: clamp(2.1rem, 9vw, 2.8rem);
+  }
+  .logo-grid {
+    --logo-cols: 3;
+    --logo-gap: 16px;
+  }
+  .logo-grid img {
+    height: 44px;
   }
 }
 

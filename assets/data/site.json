@@ -70,7 +70,7 @@
         "linkLabel": "Explore"
       }
     ],
-    "logoLabel": "Selected partners and suppliers",
+    "logoLabel": "Xingyi Ecosystem Partners",
     "stats": [
       {
         "value": "125+",
@@ -84,7 +84,8 @@
         "value": "Global",
         "label": "Logistics Networks"
       }
-    ]
+    ],
+    "logoNote": "Logos shown are part of the Xingyi ecosystem. R3R's direct contractual relationship for this ecosystem is with Xingyi; these logos are not necessarily direct R3R partners. All trademarks belong to their respective owners."
   },
   "energy": {
     "hero": {
@@ -170,13 +171,23 @@
       "items": [
         {
           "title": "Japan",
-          "label": "Commercial & Industrial Storage",
-          "image": "/assets/img/case_japan.jpg"
+          "label": "16MW/33MWh · Commercial & Industrial Storage",
+          "image": "/assets/img/case_japan_1.webp",
+          "images": [
+            "/assets/img/case_japan_1.webp",
+            "/assets/img/case_japan_2.webp",
+            "/assets/img/case_japan_3.webp"
+          ],
+          "alt": "16MW/33MWh battery energy storage site in Japan with ground-mount solar and containerised LVYUAN units"
         },
         {
           "title": "Portugal",
           "label": "Utility-Scale Storage",
-          "image": "/assets/img/case_portugal.jpg"
+          "image": "/assets/img/case_portugal.webp",
+          "images": [
+            "/assets/img/case_portugal.webp"
+          ],
+          "alt": "Utility-scale battery storage container array beside a solar farm in Portugal"
         }
       ],
       "note": "Delivered in partnership with our authorized strategic suppliers."
@@ -894,71 +905,71 @@
   "partnerLogos": [
     {
       "src": "/assets/img/partner_logo_1.png",
-      "alt": "Partner logo"
-    },
-    {
-      "src": "/assets/img/partner_logo_2.png",
-      "alt": "Partner logo"
+      "alt": "Xingyi ecosystem partner logo"
     },
     {
       "src": "/assets/img/partner_logo_3.png",
-      "alt": "Partner logo"
+      "alt": "Xingyi ecosystem partner logo"
     },
     {
-      "src": "/assets/img/partner_logo_4.png",
-      "alt": "Partner logo"
-    },
-    {
-      "src": "/assets/img/partner_logo_5.png",
-      "alt": "Partner logo"
-    },
-    {
-      "src": "/assets/img/partner_logo_6.png",
-      "alt": "Partner logo"
-    },
-    {
-      "src": "/assets/img/partner_logo_7.png",
-      "alt": "Partner logo"
-    },
-    {
-      "src": "/assets/img/partner_logo_8.png",
-      "alt": "Partner logo"
-    },
-    {
-      "src": "/assets/img/partner_logo_9.png",
-      "alt": "Partner logo"
-    },
-    {
-      "src": "/assets/img/partner_logo_10.png",
-      "alt": "Partner logo"
+      "src": "/assets/img/partner_logo_2.png",
+      "alt": "Xingyi ecosystem partner logo"
     },
     {
       "src": "/assets/img/partner_logo_11.png",
-      "alt": "Partner logo"
+      "alt": "Xingyi ecosystem partner logo"
+    },
+    {
+      "src": "/assets/img/partner_logo_4.png",
+      "alt": "Xingyi ecosystem partner logo"
+    },
+    {
+      "src": "/assets/img/partner_logo_9.png",
+      "alt": "Xingyi ecosystem partner logo"
+    },
+    {
+      "src": "/assets/img/partner_logo_8.png",
+      "alt": "Xingyi ecosystem partner logo"
     },
     {
       "src": "/assets/img/partner_logo_12.png",
-      "alt": "Partner logo"
-    },
-    {
-      "src": "/assets/img/partner_logo_13.png",
-      "alt": "Partner logo"
-    },
-    {
-      "src": "/assets/img/partner_logo_14.png",
-      "alt": "Partner logo"
-    },
-    {
-      "src": "/assets/img/partner_logo_15.png",
-      "alt": "Partner logo"
-    },
-    {
-      "src": "/assets/img/partner_logo_16.png",
-      "alt": "Partner logo"
+      "alt": "Xingyi ecosystem partner logo"
     },
     {
       "src": "/assets/img/partner_logo_17.png",
-      "alt": "Partner logo"
+      "alt": "Xingyi ecosystem partner logo"
+    },
+    {
+      "src": "/assets/img/partner_logo_13.png",
+      "alt": "Xingyi ecosystem partner logo"
+    },
+    {
+      "src": "/assets/img/partner_logo_14.png",
+      "alt": "Xingyi ecosystem partner logo"
+    },
+    {
+      "src": "/assets/img/partner_logo_10.png",
+      "alt": "Xingyi ecosystem partner logo"
+    },
+    {
+      "src": "/assets/img/partner_logo_6.png",
+      "alt": "Xingyi ecosystem partner logo"
+    },
+    {
+      "src": "/assets/img/partner_logo_7.png",
+      "alt": "Xingyi ecosystem partner logo"
+    },
+    {
+      "src": "/assets/img/partner_logo_15.png",
+      "alt": "Xingyi ecosystem partner logo"
+    },
+    {
+      "src": "/assets/img/partner_logo_16.png",
+      "alt": "Xingyi ecosystem partner logo"
+    },
+    {
+      "src": "/assets/img/partner_logo_5.png",
+      "alt": "Xingyi ecosystem partner logo"
     }
   ]
 }

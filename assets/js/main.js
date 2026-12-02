@@ -377,6 +377,105 @@
     if (el) el.textContent = new Date().getFullYear();
   }
 
+  /* Case cards: a project may carry several shots, or only one. Unused image
+     slots are dropped before anything else happens, so a single-shot project
+     never reserves an empty frame and never shows dots. */
+  function initCaseCarousels() {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    document.querySelectorAll("[data-case-carousel]").forEach(function (box) {
+      var all = Array.prototype.slice.call(box.querySelectorAll("img"));
+
+      all.forEach(function (im) {
+        if (!im.getAttribute("src")) im.parentNode.removeChild(im);
+      });
+
+      var frames = Array.prototype.slice.call(box.querySelectorAll("img"));
+      if (!frames.length) return;
+
+      frames.forEach(function (im, i) {
+        im.setAttribute("aria-hidden", i === 0 ? "false" : "true");
+      });
+      frames[0].classList.add("is-active");
+
+      if (frames.length < 2) {
+        box.classList.add("is-single");
+        var lone = box.querySelector(".case-dots");
+        if (lone) lone.parentNode.removeChild(lone);
+        return;
+      }
+
+      var wrap = box.querySelector(".case-dots");
+      if (!wrap) return;
+
+      var card = box.closest(".card");
+      var heading = card && card.querySelector("h3");
+
+      box.setAttribute("role", "group");
+      box.setAttribute("aria-roledescription", "carousel");
+      if (heading) box.setAttribute("aria-label", heading.textContent + " project photos");
+
+      var index = 0;
+      var paused = false;
+      var timer = null;
+      var dots = [];
+
+      function show(n) {
+        index = (n + frames.length) % frames.length;
+        frames.forEach(function (im, i) {
+          im.classList.toggle("is-active", i === index);
+          im.setAttribute("aria-hidden", i === index ? "false" : "true");
+        });
+        dots.forEach(function (b, i) {
+          b.classList.toggle("is-active", i === index);
+          if (i === index) b.setAttribute("aria-current", "true");
+          else b.removeAttribute("aria-current");
+        });
+      }
+
+      function tick() {
+        if (!paused && !document.hidden) show(index + 1);
+      }
+
+      function restart() {
+        if (reduce) return;
+        clearInterval(timer);
+        timer = setInterval(tick, 5000);
+      }
+
+      frames.forEach(function (im, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-label", "Show image " + (i + 1) + " of " + frames.length);
+        if (i === 0) {
+          b.classList.add("is-active");
+          b.setAttribute("aria-current", "true");
+        }
+        b.addEventListener("click", function () {
+          show(i);
+          restart();
+        });
+        wrap.appendChild(b);
+        dots.push(b);
+      });
+
+      if (!reduce) timer = setInterval(tick, 5000);
+
+      box.addEventListener("mouseenter", function () {
+        paused = true;
+      });
+      box.addEventListener("mouseleave", function () {
+        paused = false;
+      });
+      box.addEventListener("focusin", function () {
+        paused = true;
+      });
+      box.addEventListener("focusout", function () {
+        paused = false;
+      });
+    });
+  }
+
   function init(data) {
     expandCollections(document, data);
     bind(document, data);
@@ -385,6 +484,7 @@
     markActive();
     initForm(data);
     initYear();
+    initCaseCarousels();
   }
 
   document.addEventListener("DOMContentLoaded", function () {
